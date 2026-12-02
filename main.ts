@@ -1,12 +1,12 @@
 H=e=>{throw e}
-V=k=>(v=X[k])?.call?X[k]=(X[k]=_=>H('#CIRC!'),v()):v
-Q=v=>v?.map?H(v[0]):v
-R=(s,o={},[a,b]=s.split`:`)=>b?Object.keys(X).map(k=>(c=k[0])>=a[0]&c<=b[0]&(r=+k.slice(1))>=a.slice(1)&r<=b.slice(1)&&(o[r]||=[]).push(V(k)))&&Object.values(o):Q(V(a))
+V=k=>(v=X[k])?.call?X[k]=(X[k]=_=>H('#CIRC!'),v()):v??0
+Q=v=>v.map?H(v[0]):v
+R=(s,o={},[a,A,b,B]=s.split(/(\d+):?/))=>b?Object.keys(X).map(k=>k>=a&k<b+':'&(r=+k.slice(1))>=A&r<=B&&(o[r]||=[]).push(V(k)))&&Object.values(o):Q(V(s))
 N=v=>(x=+v)==x?x:eval(v)
-S=v=>v===+v?''+ +v.toPrecision(15):v?.trim?v:([Q(v)]+'').toUpperCase()
-w=v=>v?.trim?v.toLowerCase():v??0
+S=v=>v===+v?''+ +v.toPrecision(15):v.trim?v:Q(v)?'TRUE':'FALSE'
+w=v=>v.trim?v.toLowerCase():v
 Z=(o,x,y)=>o<'*'?S(x)+S(y):o>'/'&o<'^'?(x=w(x),y=w(y),o.includes('=><'.at(!y.trim-!x.trim||x>y||-(x<y)))):(x=N(x),y=N(y),isFinite(r=o<'^'?eval('x'+o+'y'):x||y?x**y:NaN)?r:H(o=='/'?'#DIV/0!':'#NUM!'))
-A=(a,c)=>a.flatMap(x=>x?.map?x.flat().filter(v=>(c?v:Q(v))===+v):c?isNaN(x)?[]:x:N(x))
+A=(a,c)=>a.flatMap(x=>x.map?x.flat().filter(v=>(c?v:Q(v))===+v):c?+x==x?x:[]:N(x))
 ;[SUM,MIN,MAX,AVERAGE]=[K=(...l)=>eval(l.join`+`),Math.min,Math.max,(...l)=>K(...l)/l.length].map(f=>(...a)=>f(...A(a)))
 COUNT=(...a)=>A(a,1).length
 VLOOKUP=(v,T,c,m)=>INDEX(T,MATCH(v,T,m),c)
